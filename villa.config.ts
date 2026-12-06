@@ -77,8 +77,8 @@ export const villa = defineVilla({
     id: 'casasdocemar-carolinamar',
     type: 'Apartment',
     tagline: {
-      en: 'Three-bedroom apartment with sea views, 1 km from the beach',
-      pt: 'Apartamento a 1 km da praia',
+      en: 'Three-bedroom duplex with sea views, 1 km from the beach',
+      pt: 'Duplex a 1 km da praia',
     },
     address: {
       street: 'Rua das Sete Casas',
@@ -131,12 +131,12 @@ export const villa = defineVilla({
 
   seo: {
     title: {
-      en: 'Casas DoceMar · Three-bedroom apartment with sea views',
-      pt: 'Casas DoceMar · Apartamento T3 com vista mar',
+      en: 'Casas DoceMar · Three-bedroom duplex with sea views',
+      pt: 'Casas DoceMar · Duplex T2 com vista mar',
     },
     description: {
-      en: 'Book directly a three-bedroom apartment with sea views in Manta Rota, just 1 km from the beach, with balconies in every bedroom.',
-      pt: 'Alugue diretamente um apartamento de 2 quartos com vista mar em Manta Rota, a 1 km da praia, com varandas em cada quarto.',
+      en: 'Book directly a three-bedroom duplex with sea views in Manta Rota, just 1 km from the beach, with balconies in every bedroom.',
+      pt: 'Alugue diretamente um duplex de 2 quartos com vista mar em Manta Rota, a 1 km da praia, com varandas em cada quarto.',
     },
     shareImage: 'hero.png',
     // Google forbids marking up ratings copied from Airbnb or Booking.com: keep false unless
@@ -175,8 +175,8 @@ export const villa = defineVilla({
       pt: 'Tons de azul-marinho, madeira clara e a serenidade do mar.',
     },
     intro: {
-      en: 'Located in Manta Rota, this two-bedroom apartment offers lovely sea views, just 1 km from the beach. Every bedroom features its own balcony, creating the perfect spaces to enjoy the sea breeze and the tranquillity of the area.',
-      pt: 'Situado na Manta Rota, este apartamento T2 oferece uma agradável vista sobre o mar, a apenas 1 km da praia. Todos os quartos dispõem de varanda, criando espaços perfeitos para aproveitar a brisa do mar e a tranquilidade da região.',
+      en: 'Located in Manta Rota, this two-bedroom duplex offers lovely sea views, just 1 km from the beach. Every bedroom features its own balcony, creating the perfect spaces to enjoy the sea breeze and the tranquillity of the area.',
+      pt: 'Situado na Manta Rota, este duplex T2 oferece uma agradável vista sobre o mar, a apenas 1 km da praia. Todos os quartos dispõem de varanda, criando espaços perfeitos para aproveitar a brisa do mar e a tranquilidade da região.',
     },
     images: ['downstairs_bedroom_lamp.jpeg', 'outer_space_fuse.jpeg'],
     highlights: [
@@ -197,7 +197,7 @@ export const villa = defineVilla({
         },
         text: {
           en: 'A table for ten under the pergola, a barbecue for long dinners outdoors.',
-          pt: 'Uma mesa para dez pessoas sob o pérgola e uma churrasqueira para jantares longos ao ar livre.',
+          pt: 'Uma mesa para dez pessoas sob a pérgola e uma churrasqueira para jantares longos ao ar livre.',
         },
       },
       {
