@@ -21,11 +21,12 @@ const parts = (text: string) =>
     .split(/(https?:\/\/[^\s]+?)(?=[.,]?(?:\s|$))/)
     .map((chunk) => ({ chunk, url: /^https?:\/\//.test(chunk) }));
 const title = kind === 'legal' ? texts.legalTitle : texts.privacyTitle;
+const description = kind === 'legal' ? texts.legalDescription : texts.privacyDescription;
 const sections = kind === 'legal' ? texts.legalSections : texts.privacySections;
 const updated = new Intl.DateTimeFormat(bcp47, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${villa.legal.updated}T12:00:00Z`));
 ---
 
-<BaseLayout locale={locale} page={kind} title={`${title} · ${villa.property.name}`} description={t(villa.seo.description)}>
+<BaseLayout locale={locale} page={kind} title={`${title} · ${villa.property.name}`} description={description}>
   <article class="wrap pt-40 pb-24">
     <div class="mx-auto max-w-[760px]">
       <p class="eyebrow">{villa.property.name}</p>

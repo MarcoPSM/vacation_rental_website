@@ -13,8 +13,10 @@ export interface LegalSection {
 
 export interface LegalTexts {
   legalTitle: string;
+  legalDescription: string;
   legalSections: LegalSection[];
   privacyTitle: string;
+  privacyDescription: string;
   privacySections: LegalSection[];
   creditsHeading: string;
   updated: (date: string) => string;
@@ -44,6 +46,7 @@ const PROVIDERS: Record<Villa['booking']['provider'], string> = {
 
 const fr = (f: Facts): LegalTexts => ({
   legalTitle: 'Mentions légales',
+  legalDescription: 'Informations sur l’éditeur, l’hébergement et la propriété intellectuelle de ce site.',
   legalSections: [
     {
       heading: 'Éditeur du site',
@@ -68,6 +71,7 @@ const fr = (f: Facts): LegalTexts => ({
     },
   ],
   privacyTitle: 'Politique de confidentialité',
+  privacyDescription: 'Découvrez quelles données personnelles sont utilisées sur ce site et comment elles sont protégées.',
   privacySections: [
     { heading: 'Responsable du traitement',
       paragraphs: [
@@ -109,7 +113,7 @@ const fr = (f: Facts): LegalTexts => ({
       heading: 'Vos droits',
       paragraphs: [
         `Vous pouvez accéder à vos données, les corriger, les effacer, vous opposer à leur traitement ou demander leur portabilité en écrivant à ${f.email}.`,
-        'Vous pouvez aussi saisir l’autorité de protection des données de votre pays (en France, la CNIL : cnil.fr).',
+        'Vous pouvez aussi saisir l’autorité de protection des données de votre pays.',
       ],
     },
   ],
@@ -119,6 +123,7 @@ const fr = (f: Facts): LegalTexts => ({
 
 const en = (f: Facts): LegalTexts => ({
   legalTitle: 'Legal notice',
+  legalDescription: 'Information about this website’s publisher, hosting and intellectual property.',
   legalSections: [
     {
       heading: 'Publisher',
@@ -141,6 +146,7 @@ const en = (f: Facts): LegalTexts => ({
     },
   ],
   privacyTitle: 'Privacy policy',
+  privacyDescription: 'Find out what personal data this site collects, why it is used and how it is protected.',
   privacySections: [
     { heading: 'Data controller',
       paragraphs: [
@@ -179,7 +185,7 @@ const en = (f: Facts): LegalTexts => ({
     {
       heading: 'Your rights',
       paragraphs: [
-        `You can access, correct or delete your data, object to its use or ask for a copy by writing to ${f.email}.`,
+        `You can access, correct or delete your data, object to its use or request data portability by writing to ${f.email}.`,
         'You can also contact the data protection authority of your country.',
       ],
     },
@@ -190,6 +196,7 @@ const en = (f: Facts): LegalTexts => ({
 
 const it = (f: Facts): LegalTexts => ({
   legalTitle: 'Note legali',
+  legalDescription: 'Informazioni sull’editore, sull’hosting e sulla proprietà intellettuale di questo sito.',
   legalSections: [
     {
       heading: 'Editore del sito',
@@ -212,6 +219,7 @@ const it = (f: Facts): LegalTexts => ({
     },
   ],
   privacyTitle: 'Informativa sulla privacy',
+  privacyDescription: 'Scoprite quali dati personali raccoglie questo sito, perché vengono utilizzati e come sono tutelati.',
   privacySections: [
     { heading: 'Titolare del trattamento',
       paragraphs: [
@@ -261,6 +269,7 @@ const it = (f: Facts): LegalTexts => ({
 
 const de = (f: Facts): LegalTexts => ({
   legalTitle: 'Impressum',
+  legalDescription: 'Informationen über den Betreiber, das Hosting und das Urheberrecht dieser Website.',
   legalSections: [
     {
       heading: 'Anbieter',
@@ -283,6 +292,7 @@ const de = (f: Facts): LegalTexts => ({
     },
   ],
   privacyTitle: 'Datenschutzerklärung',
+  privacyDescription: 'Erfahren Sie, welche personenbezogenen Daten diese Website erhebt, wofür sie verwendet und wie sie geschützt werden.',
   privacySections: [
     { heading: 'Verantwortlicher',
       paragraphs: [
@@ -332,74 +342,76 @@ const de = (f: Facts): LegalTexts => ({
 
 
 const pt = (f: Facts): LegalTexts => ({
-  legalTitle: 'Legal notice',
+  legalTitle: 'Aviso legal',
+  legalDescription: 'Informações sobre a entidade responsável, o alojamento e a propriedade intelectual deste site.',
   legalSections: [
     {
-      heading: 'Publisher',
+      heading: 'Entidade responsável pelo site',
       paragraphs: f.noticeUrl
-        ? [`The legal notice of the publisher of this site is published at: ${f.noticeUrl}`, `Contact: ${f.email}${f.phone ? `, ${f.phone}` : ''}.`]
+        ? [`A informação legal sobre a entidade responsável por este site está disponível em: ${f.noticeUrl}`, `Contacto: ${f.email}${f.phone ? `, ${f.phone}` : ''}.`]
         : [
             `${f.publisher}, ${f.address}.${f.companyId ? ` ${f.companyId}.` : ''}`,
-            `Contact: ${f.email}${f.phone ? `, ${f.phone}` : ''}.`,
-            `Publication director: ${f.director}.`,
+            `Contacto: ${f.email}${f.phone ? `, ${f.phone}` : ''}.`,
+            `Responsável pela publicação: ${f.director}.`,
           ],
     },
-    { heading: 'Hosting', paragraphs: [f.host] },
+    { heading: 'Alojamento do site', paragraphs: [f.host] },
     {
-      heading: 'Holiday rental',
-      paragraphs: [`${f.villa}, ${f.locality}.${f.registration ? ` Tourist rental registration number: ${f.registration}.` : ''}`],
+      heading: 'Alojamento para férias',
+      paragraphs: [`${f.villa}, ${f.locality}.${f.registration ? ` Número de registo do alojamento local: ${f.registration}.` : ''}`],
     },
     {
-      heading: 'Intellectual property',
-      paragraphs: ['The texts and photos on this site are protected. Any reproduction without written permission is forbidden.'],
+      heading: 'Propriedade intelectual',
+      paragraphs: ['Os textos e as fotografias deste site estão protegidos. É proibida a sua reprodução sem autorização escrita.'],
     },
   ],
-  privacyTitle: 'Privacy policy',
+  privacyTitle: 'Política de privacidade',
+  privacyDescription: 'Saiba que dados pessoais são recolhidos neste site, para que são utilizados e como são protegidos.',
   privacySections: [
-    { heading: 'Data controller',
+    { heading: 'Responsável pelo tratamento',
       paragraphs: [
         f.noticeUrl
-          ? `The publisher of this site, identified in its legal notice: ${f.noticeUrl}. Contact: ${f.email}.`
-          : `${f.publisher}, ${f.address}. Contact: ${f.email}.`,
+          ? `A entidade responsável por este site, identificada no respetivo aviso legal: ${f.noticeUrl}. Contacto: ${f.email}.`
+          : `${f.publisher}, ${f.address}. Contacto: ${f.email}.`,
       ],
     },
     {
-      heading: 'Data collected and purpose',
+      heading: 'Dados recolhidos e finalidade',
       paragraphs: [
-        'The booking request form collects your name, email, phone number (optional), dates, number of guests and message.',
-        'This data is only used to answer your request and, if you book, to prepare your stay. Legal basis: steps taken at your request before entering into a contract (GDPR article 6(1)(b)).',
+        'O formulário de pedido de reserva recolhe o seu nome, email, número de telefone (facultativo), datas, número de hóspedes e mensagem.',
+        'Estes dados são utilizados apenas para responder ao seu pedido e, se efetuar uma reserva, preparar a sua estadia. Fundamento jurídico: diligências pré-contratuais a pedido do titular dos dados (artigo 6.º, n.º 1, alínea b), do RGPD).',
       ],
     },
     {
-      heading: 'Recipients',
+      heading: 'Destinatários',
       paragraphs: [
         f.formService
-          ? `Your data is read by the owner of the house. The form goes through the ${f.formService} sending service, which forwards your message to us by email.`
-          : 'Your data is read by the owner of the house.',
-        'If you write to us by WhatsApp or email, those services handle your messages under their own rules.',
+          ? `Os seus dados são consultados pelo proprietário da casa. O formulário utiliza o serviço de envio ${f.formService}, que nos encaminha a sua mensagem por email.`
+          : 'Os seus dados são consultados pelo proprietário da casa.',
+        'Se nos contactar por WhatsApp ou email, esses serviços tratam as suas mensagens de acordo com as respetivas políticas.',
       ],
     },
     {
-      heading: 'Retention',
-      paragraphs: ['Three years after our last exchange. If you book, contracts and invoices are kept for the period required by law.'],
+      heading: 'Conservação dos dados',
+      paragraphs: ['Durante três anos após o último contacto. Se efetuar uma reserva, os contratos e as faturas são conservados pelo prazo previsto na lei.'],
     },
     {
-      heading: 'Cookies and analytics',
+      heading: 'Cookies e análise de audiência',
       paragraphs: [
-        'This site sets no cookies and uses no analytics or advertising. Fonts are hosted on this site: no data is sent to Google Fonts.',
-        'The hosting provider may log technical data (IP address, date, page requested) to keep the service secure.',
+        'Este site não utiliza cookies, ferramentas de análise de audiência nem publicidade. As fontes estão alojadas neste site: não são enviados dados para o Google Fonts.',
+        'O fornecedor de alojamento pode registar dados técnicos (endereço IP, data e página consultada) para garantir a segurança do serviço.',
       ],
     },
     {
-      heading: 'Your rights',
+      heading: 'Os seus direitos',
       paragraphs: [
-        `You can access, correct or delete your data, object to its use or ask for a copy by writing to ${f.email}.`,
-        'You can also contact the data protection authority of your country.',
+        `Pode aceder aos seus dados, corrigi-los ou apagá-los, opor-se ao seu tratamento ou solicitar a portabilidade, escrevendo para ${f.email}.`,
+        'Pode também contactar a autoridade de proteção de dados do seu país.',
       ],
     },
   ],
-  creditsHeading: 'Photo credits',
-  updated: (d) => `Last updated: ${d}`,
+  creditsHeading: 'Créditos fotográficos',
+  updated: (d) => `Última atualização: ${d}`,
 });
 
 const TEMPLATES: Record<Locale, (f: Facts) => LegalTexts> = { fr, en, it, de, pt };
