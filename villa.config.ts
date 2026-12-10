@@ -373,14 +373,14 @@ export const villa = defineVilla({
     // Two photos shown next to the list of bedrooms.
     images: [
       {
-        image: 'bedroom-1.jpg',
+        image: 'downstairs_bedroom.jpeg',
         alt: {
           en: 'The master suite in sand tones and white bedding',
           pt: 'A suíte principal em tons de areia e roupas de cama brancas'
         },
       },
       {
-        image: 'bedroom-2.jpg',
+        image: 'downstairs_bedroom.jpeg',
         alt: {
           en: 'A bright bedroom with a wooden bed and a cane headboard',
           pt: 'Um quarto iluminado com uma cama de madeira e uma cabeceira de vime'
@@ -633,14 +633,14 @@ export const villa = defineVilla({
     },
     images: [
       {
-        image: 'beach.jpg',
+        image: 'downstairs_bedroom.jpeg',
         alt: {
           en: 'White sand beach and turquoise water near Saint-Tropez',
           pt: 'Praia de areia branca e água turquesa perto de Saint-Tropez'
         },
       },
       {
-        image: 'village.jpg',
+        image: 'downstairs_bedroom.jpeg',
         alt: {
           en: 'Saint-Tropez, its bell tower and the gulf seen from the hill',
           pt: 'Saint-Tropez, sua torre de sino e o golfo vistos da colina'
