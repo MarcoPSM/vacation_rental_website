@@ -9,7 +9,7 @@ export const en: UiStrings = {
     rates: 'Rates',
     reviews: 'Reviews',
     availability: 'Availability',
-    book: 'Book direct',
+    book: 'Available soon...', // 'Book direct',
     bookShort: 'Book',
     menu: 'Menu',
     close: 'Close',
@@ -23,7 +23,7 @@ export const en: UiStrings = {
     departure: 'Check-out',
     guests: 'Guests',
     addDate: 'Add a date',
-    search: 'Check availability',
+    search: 'Available soon...', // 'Check availability',
   },
   trust: {
     reviewsOn: (count, source) => `${count} reviews on ${source}`,
